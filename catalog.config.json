@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "sources": [
+    {
+      "name": "agent-recipes",
+      "type": "github",
+      "repo": "MervinPraison/Agent-Recipes",
+      "branch": "main",
+      "path": "agent_recipes/templates",
+      "manifestPath": "manifest.yaml",
+      "default": true
+    }
+  ],
+  "output": {
+    "dir": "public/data",
+    "templatesJson": "templates.json",
+    "rssFile": "rss.xml"
+  },
+  "cache": {
+    "dir": ".cache",
+    "ttl": 3600
+  },
+  "site": {
+    "title": "PraisonAI Template Catalog",
+    "description": "Browse, search, and discover AI agent templates for PraisonAI",
+    "url": "https://mervinpraison.github.io/praisonai-template-catalog",
+    "repo": "https://github.com/MervinPraison/praisonai-template-catalog"
+  }
+}

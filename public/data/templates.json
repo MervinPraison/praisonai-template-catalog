@@ -1,0 +1,2470 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2025-12-29T01:44:20.606Z",
+  "count": 28,
+  "templates": [
+    {
+      "name": "ai-audio-normalizer",
+      "version": "1.0.0",
+      "description": "Normalize audio loudness using EBU R128 standard.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "audio",
+        "normalization",
+        "loudness",
+        "ebu-r128"
+      ],
+      "category": "audio",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [],
+        "external": [
+          {
+            "name": "ffmpeg",
+            "check": "ffmpeg -version"
+          }
+        ],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "target_lufs": {
+          "type": "number",
+          "default": -16
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-audio-normalizer",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--target-lufs",
+            "default": "-16"
+          }
+        ],
+        "examples": [
+          "praison run ai-audio-normalizer audio.mp3"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "normalized.mp3",
+          "type": "file"
+        },
+        {
+          "name": "loudness-report.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-audio-normalizer",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-audio-normalizer",
+      "updated_at": "2025-12-29T01:33:47.255Z"
+    },
+    {
+      "name": "ai-audio-splitter",
+      "version": "1.0.0",
+      "description": "Split long audio files by silence detection or chapter markers.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "audio",
+        "split",
+        "chapters",
+        "silence-detection"
+      ],
+      "category": "audio",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [],
+        "external": [
+          {
+            "name": "ffmpeg",
+            "check": "ffmpeg -version"
+          }
+        ],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "min_silence_duration": {
+          "type": "number",
+          "default": 1
+        },
+        "silence_threshold": {
+          "type": "string",
+          "default": "-40dB"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-audio-splitter",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--min-silence",
+            "default": "1.0"
+          }
+        ],
+        "examples": [
+          "praison run ai-audio-splitter long_audio.mp3"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "tracks/",
+          "type": "directory"
+        },
+        {
+          "name": "manifest.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-audio-splitter",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-audio-splitter",
+      "updated_at": "2025-12-29T01:33:10.502Z"
+    },
+    {
+      "name": "ai-changelog-generator",
+      "version": "1.0.0",
+      "description": "Generate CHANGELOG.md from git commit history.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "git",
+        "changelog",
+        "release-notes",
+        "documentation"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [
+          {
+            "name": "git",
+            "check": "git --version"
+          }
+        ],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "since": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-changelog-generator",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--since"
+          }
+        ],
+        "examples": [
+          "praison run ai-changelog-generator ./my-repo",
+          "praison run ai-changelog-generator ./my-repo --since v1.0.0"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "CHANGELOG.md",
+          "type": "file"
+        },
+        {
+          "name": "release-notes.md",
+          "type": "file"
+        },
+        {
+          "name": "commits.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-changelog-generator",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-changelog-generator",
+      "updated_at": "2025-12-29T01:36:36.562Z"
+    },
+    {
+      "name": "ai-code-documenter",
+      "version": "1.0.0",
+      "description": "Generate documentation from source code.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "code",
+        "documentation",
+        "api-docs"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-code-documenter",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          }
+        ],
+        "examples": [
+          "praison run ai-code-documenter ./src/"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "docs/",
+          "type": "directory"
+        },
+        {
+          "name": "api.md",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-code-documenter",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-code-documenter",
+      "updated_at": "2025-12-29T01:36:52.906Z"
+    },
+    {
+      "name": "ai-csv-cleaner",
+      "version": "1.0.0",
+      "description": "Clean CSV files by removing duplicates, fixing nulls, and standardizing formats.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "csv",
+        "data",
+        "cleaning",
+        "etl"
+      ],
+      "category": "data",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools",
+          "pandas"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "drop_duplicates": {
+          "type": "boolean",
+          "default": true
+        },
+        "fill_nulls": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-csv-cleaner",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--drop-duplicates",
+            "flag": true
+          },
+          {
+            "name": "--fill-nulls"
+          }
+        ],
+        "examples": [
+          "praison run ai-csv-cleaner data.csv"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "cleaned.csv",
+          "type": "file"
+        },
+        {
+          "name": "cleaning-report.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-csv-cleaner",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-csv-cleaner",
+      "updated_at": "2025-12-29T01:37:26.248Z"
+    },
+    {
+      "name": "ai-data-profiler",
+      "version": "1.0.0",
+      "description": "Profile data files with statistics and quality metrics.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "data",
+        "profiling",
+        "statistics",
+        "quality"
+      ],
+      "category": "data",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools",
+          "pandas"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "sample": {
+          "type": "integer"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-data-profiler",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--sample"
+          }
+        ],
+        "examples": [
+          "praison run ai-data-profiler data.csv"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "profile-report.html",
+          "type": "file"
+        },
+        {
+          "name": "stats.json",
+          "type": "file"
+        },
+        {
+          "name": "quality.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-data-profiler",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-data-profiler",
+      "updated_at": "2025-12-29T01:38:00.481Z"
+    },
+    {
+      "name": "ai-dependency-auditor",
+      "version": "1.0.0",
+      "description": "Audit project dependencies for updates and vulnerabilities.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "dependencies",
+        "security",
+        "audit",
+        "updates"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-dependency-auditor",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          }
+        ],
+        "examples": [
+          "praison run ai-dependency-auditor ./my-project"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "audit-report.md",
+          "type": "file"
+        },
+        {
+          "name": "updates.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-dependency-auditor",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-dependency-auditor",
+      "updated_at": "2025-12-29T01:37:09.543Z"
+    },
+    {
+      "name": "ai-doc-translator",
+      "version": "1.0.0",
+      "description": "Translate documents to different languages.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "translation",
+        "document",
+        "language"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "target_language": {
+          "type": "string",
+          "default": "en"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-doc-translator",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--language",
+            "short": "-l",
+            "default": "en"
+          }
+        ],
+        "examples": [
+          "praison run ai-doc-translator document.md --language es"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "translated.md",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-doc-translator",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-doc-translator",
+      "updated_at": "2025-12-29T01:34:50.267Z"
+    },
+    {
+      "name": "ai-folder-packager",
+      "version": "1.0.0",
+      "description": "Package folder into distributable archive with manifest and checksums.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "archive",
+        "packaging",
+        "distribution",
+        "checksums"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string",
+          "default": "zip",
+          "enum": [
+            "zip",
+            "tar.gz",
+            "tar.bz2"
+          ]
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-folder-packager",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--format",
+            "default": "zip"
+          }
+        ],
+        "examples": [
+          "praison run ai-folder-packager ./my-project",
+          "praison run ai-folder-packager ./my-project --format tar.gz"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "package.zip",
+          "type": "file"
+        },
+        {
+          "name": "manifest.json",
+          "type": "file"
+        },
+        {
+          "name": "checksums.txt",
+          "type": "file"
+        },
+        {
+          "name": "README.txt",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-folder-packager",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-folder-packager",
+      "updated_at": "2025-12-29T01:39:12.521Z"
+    },
+    {
+      "name": "ai-image-cataloger",
+      "version": "1.0.0",
+      "description": "Catalog images with AI-generated captions and tags.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "image",
+        "catalog",
+        "captions",
+        "tags",
+        "vision"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools",
+          "Pillow"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-image-cataloger",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          }
+        ],
+        "examples": [
+          "praison run ai-image-cataloger ./photos/"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "catalog.json",
+          "type": "file"
+        },
+        {
+          "name": "contact-sheet.pdf",
+          "type": "file"
+        },
+        {
+          "name": "thumbnails/",
+          "type": "directory"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-image-cataloger",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-image-cataloger",
+      "updated_at": "2025-12-29T01:35:28.507Z"
+    },
+    {
+      "name": "ai-image-optimizer",
+      "version": "1.0.0",
+      "description": "Optimize images for web with compression and format conversion.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "image",
+        "optimization",
+        "compression",
+        "web"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools",
+          "Pillow"
+        ],
+        "env": [],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "quality": {
+          "type": "integer",
+          "default": 85
+        },
+        "max_width": {
+          "type": "integer"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-image-optimizer",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--quality",
+            "default": "85"
+          }
+        ],
+        "examples": [
+          "praison run ai-image-optimizer ./images/"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "optimized/",
+          "type": "directory"
+        },
+        {
+          "name": "size-report.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-image-optimizer",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-image-optimizer",
+      "updated_at": "2025-12-29T01:35:06.360Z"
+    },
+    {
+      "name": "ai-image-resizer",
+      "version": "1.0.0",
+      "description": "Batch resize images to multiple sizes for web/mobile.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "image",
+        "resize",
+        "batch",
+        "responsive"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools",
+          "Pillow"
+        ],
+        "env": [],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "sizes": {
+          "type": "string",
+          "default": "1920,1280,640,320"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-image-resizer",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--sizes",
+            "default": "1920,1280,640,320"
+          }
+        ],
+        "examples": [
+          "praison run ai-image-resizer ./images/"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "resized/",
+          "type": "directory"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-image-resizer",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-image-resizer",
+      "updated_at": "2025-12-29T01:36:02.124Z"
+    },
+    {
+      "name": "ai-json-to-csv",
+      "version": "1.0.0",
+      "description": "Convert JSON files to CSV format with schema inference.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "json",
+        "csv",
+        "conversion",
+        "data"
+      ],
+      "category": "data",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools",
+          "pandas"
+        ],
+        "env": [],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-json-to-csv",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          }
+        ],
+        "examples": [
+          "praison run ai-json-to-csv data.json"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "output.csv",
+          "type": "file"
+        },
+        {
+          "name": "schema.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-json-to-csv",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-json-to-csv",
+      "updated_at": "2025-12-29T01:37:43.069Z"
+    },
+    {
+      "name": "ai-markdown-to-pdf",
+      "version": "1.0.0",
+      "description": "Convert Markdown to styled PDF using pandoc.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "markdown",
+        "pdf",
+        "conversion",
+        "document"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [],
+        "external": [
+          {
+            "name": "pandoc",
+            "check": "pandoc --version"
+          }
+        ],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "template": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-markdown-to-pdf",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--template"
+          }
+        ],
+        "examples": [
+          "praison run ai-markdown-to-pdf document.md"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "document.pdf",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-markdown-to-pdf",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-markdown-to-pdf",
+      "updated_at": "2025-12-29T01:34:04.437Z"
+    },
+    {
+      "name": "ai-pdf-summarizer",
+      "version": "1.0.0",
+      "description": "Summarize PDF documents with key points extraction.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "pdf",
+        "summary",
+        "extraction",
+        "analysis"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [
+          {
+            "name": "pdftotext",
+            "check": "pdftotext -v"
+          }
+        ],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-pdf-summarizer",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          }
+        ],
+        "examples": [
+          "praison run ai-pdf-summarizer document.pdf"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "summary.md",
+          "type": "file"
+        },
+        {
+          "name": "key-points.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-pdf-summarizer",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-pdf-summarizer",
+      "updated_at": "2025-12-29T01:34:19.732Z"
+    },
+    {
+      "name": "ai-pdf-to-markdown",
+      "version": "1.0.0",
+      "description": "Convert PDF documents to clean Markdown format with extracted images.\nUses AI to clean up OCR artifacts and structure content properly.\n",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "pdf",
+        "markdown",
+        "conversion",
+        "document",
+        "ocr"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [
+          {
+            "name": "pdftotext",
+            "check": "pdftotext -v",
+            "install_hint": "brew install poppler (macOS) or apt install poppler-utils (Linux)"
+          }
+        ],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true,
+          "description": "Input PDF file path"
+        },
+        "output": {
+          "type": "string",
+          "description": "Output directory"
+        },
+        "extract_images": {
+          "type": "boolean",
+          "default": true
+        },
+        "use_ocr": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-pdf-to-markdown",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--no-images",
+            "flag": true
+          },
+          {
+            "name": "--ocr",
+            "flag": true
+          },
+          {
+            "name": "--dry-run",
+            "flag": true
+          },
+          {
+            "name": "--force",
+            "flag": true
+          }
+        ],
+        "examples": [
+          "praison run ai-pdf-to-markdown document.pdf",
+          "praison run ai-pdf-to-markdown document.pdf --output ./docs/"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "document.md",
+          "type": "file"
+        },
+        {
+          "name": "images/",
+          "type": "directory"
+        },
+        {
+          "name": "metadata.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-pdf-to-markdown",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-pdf-to-markdown",
+      "updated_at": "2025-12-29T01:32:24.102Z"
+    },
+    {
+      "name": "ai-repo-readme",
+      "version": "1.0.0",
+      "description": "Generate or update README.md for a git repository.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "git",
+        "readme",
+        "documentation",
+        "repository"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [
+          {
+            "name": "git",
+            "check": "git --version"
+          }
+        ],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-repo-readme",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--update",
+            "flag": true
+          }
+        ],
+        "examples": [
+          "praison run ai-repo-readme ./my-project"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "README.md",
+          "type": "file"
+        },
+        {
+          "name": "structure.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-repo-readme",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-repo-readme",
+      "updated_at": "2025-12-29T01:36:19.481Z"
+    },
+    {
+      "name": "ai-schema-generator",
+      "version": "1.0.0",
+      "description": "Generate JSON Schema from data files.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "schema",
+        "json-schema",
+        "data",
+        "inference"
+      ],
+      "category": "data",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools",
+          "pandas"
+        ],
+        "env": [],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-schema-generator",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          }
+        ],
+        "examples": [
+          "praison run ai-schema-generator data.json"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "schema.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-schema-generator",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-schema-generator",
+      "updated_at": "2025-12-29T01:38:17.331Z"
+    },
+    {
+      "name": "ai-screenshot-ocr",
+      "version": "1.0.0",
+      "description": "Extract text from screenshots using OCR.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "screenshot",
+        "ocr",
+        "text-extraction"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-screenshot-ocr",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          }
+        ],
+        "examples": [
+          "praison run ai-screenshot-ocr screenshot.png"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "extracted-text.md",
+          "type": "file"
+        },
+        {
+          "name": "structured.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-screenshot-ocr",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-screenshot-ocr",
+      "updated_at": "2025-12-29T01:35:46.317Z"
+    },
+    {
+      "name": "ai-sitemap-scraper",
+      "version": "1.0.0",
+      "description": "Scrape content from sitemap URLs and save as structured data.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "web",
+        "sitemap",
+        "scraping",
+        "extraction"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools",
+          "requests",
+          "beautifulsoup4"
+        ],
+        "env": [],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 100
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-sitemap-scraper",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--limit",
+            "default": "100"
+          }
+        ],
+        "examples": [
+          "praison run ai-sitemap-scraper https://example.com/sitemap.xml"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "pages.json",
+          "type": "file"
+        },
+        {
+          "name": "content/",
+          "type": "directory"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-sitemap-scraper",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-sitemap-scraper",
+      "updated_at": "2025-12-29T01:38:55.043Z"
+    },
+    {
+      "name": "ai-slide-to-notes",
+      "version": "1.0.0",
+      "description": "Convert presentation slides to structured notes.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "slides",
+        "notes",
+        "presentation",
+        "extraction"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-slide-to-notes",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          }
+        ],
+        "examples": [
+          "praison run ai-slide-to-notes presentation.pdf"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "notes.md",
+          "type": "file"
+        },
+        {
+          "name": "outline.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-slide-to-notes",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-slide-to-notes",
+      "updated_at": "2025-12-29T01:34:35.756Z"
+    },
+    {
+      "name": "ai-url-to-markdown",
+      "version": "1.0.0",
+      "description": "Extract article content from URL and convert to clean Markdown.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "web",
+        "url",
+        "markdown",
+        "extraction",
+        "scraping"
+      ],
+      "category": "general",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools",
+          "requests",
+          "beautifulsoup4"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "include_images": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-url-to-markdown",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--no-images",
+            "flag": true
+          }
+        ],
+        "examples": [
+          "praison run ai-url-to-markdown https://example.com/article"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "article.md",
+          "type": "file"
+        },
+        {
+          "name": "images/",
+          "type": "directory"
+        },
+        {
+          "name": "metadata.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-url-to-markdown",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-url-to-markdown",
+      "updated_at": "2025-12-29T01:38:34.480Z"
+    },
+    {
+      "name": "ai-video-thumbnails",
+      "version": "1.0.0",
+      "description": "Extract thumbnails from video with AI-selected best frame.",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "video",
+        "thumbnails",
+        "frames",
+        "extraction"
+      ],
+      "category": "video",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [
+          {
+            "name": "ffmpeg",
+            "check": "ffmpeg -version"
+          }
+        ],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "interval": {
+          "type": "number",
+          "default": 10
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-video-thumbnails",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--interval",
+            "default": "10"
+          },
+          {
+            "name": "--count"
+          }
+        ],
+        "examples": [
+          "praison run ai-video-thumbnails video.mp4",
+          "praison run ai-video-thumbnails video.mp4 --count 10"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "thumbnails/",
+          "type": "directory"
+        },
+        {
+          "name": "best-frame.jpg",
+          "type": "file"
+        },
+        {
+          "name": "grid.jpg",
+          "type": "file"
+        },
+        {
+          "name": "frames.json",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-video-thumbnails",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-video-thumbnails",
+      "updated_at": "2025-12-29T01:33:30.080Z"
+    },
+    {
+      "name": "ai-video-to-gif",
+      "version": "1.0.0",
+      "description": "Convert video to optimized GIF with AI-selected best frames.\nCreates high-quality GIFs with palette optimization.\n",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "video",
+        "gif",
+        "conversion",
+        "optimization"
+      ],
+      "category": "video",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool"
+        ],
+        "packages": [
+          "praisonai-tools"
+        ],
+        "env": [],
+        "external": [
+          {
+            "name": "ffmpeg",
+            "check": "ffmpeg -version",
+            "install_hint": "brew install ffmpeg"
+          }
+        ],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true
+        },
+        "output": {
+          "type": "string"
+        },
+        "start": {
+          "type": "number",
+          "default": 0
+        },
+        "duration": {
+          "type": "number",
+          "default": 5
+        },
+        "fps": {
+          "type": "integer",
+          "default": 10
+        },
+        "width": {
+          "type": "integer",
+          "default": 480
+        }
+      },
+      "defaults": {},
+      "cli": {
+        "command": "ai-video-to-gif",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "--output",
+            "short": "-o"
+          },
+          {
+            "name": "--start",
+            "default": "0"
+          },
+          {
+            "name": "--duration",
+            "default": "5"
+          },
+          {
+            "name": "--fps",
+            "default": "10"
+          },
+          {
+            "name": "--width",
+            "default": "480"
+          }
+        ],
+        "examples": [
+          "praison run ai-video-to-gif video.mp4",
+          "praison run ai-video-to-gif video.mp4 --start 10 --duration 3"
+        ]
+      },
+      "outputs": [
+        {
+          "name": "output.gif",
+          "type": "file"
+        },
+        {
+          "name": "thumbnail.jpg",
+          "type": "file"
+        },
+        {
+          "name": "run.json",
+          "type": "file"
+        }
+      ],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/ai-video-to-gif",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/ai-video-to-gif",
+      "updated_at": "2025-12-29T01:32:52.282Z"
+    },
+    {
+      "name": "data-transformer",
+      "version": "1.0.0",
+      "description": "Transform data between formats with AI-assisted schema mapping",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "data",
+        "etl",
+        "transform",
+        "csv",
+        "json",
+        "xml",
+        "schema"
+      ],
+      "category": "data",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "csv_tool",
+          "json_tool",
+          "file_tool"
+        ],
+        "packages": [
+          "pandas"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true,
+          "description": "Input file (CSV, JSON, XML, Excel)"
+        },
+        "output": {
+          "type": "string",
+          "required": true,
+          "description": "Output file path"
+        },
+        "target_schema": {
+          "type": "string",
+          "description": "Target schema file or description"
+        },
+        "validation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate output against schema"
+        },
+        "sample_size": {
+          "type": "integer",
+          "default": 100,
+          "description": "Rows to sample for schema inference"
+        }
+      },
+      "defaults": {
+        "validation": true,
+        "sample_size": 100
+      },
+      "cli": {
+        "command": "transform",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "description": "Input file (CSV, JSON, XML, Excel)"
+          },
+          {
+            "name": "--output",
+            "short": "-o",
+            "required": true,
+            "description": "Output file path"
+          },
+          {
+            "name": "--schema",
+            "short": "-s",
+            "description": "Target schema file or description"
+          },
+          {
+            "name": "--no-validate",
+            "flag": true,
+            "description": "Skip validation step"
+          },
+          {
+            "name": "--sample",
+            "default": 100,
+            "description": "Sample size for schema inference"
+          }
+        ],
+        "examples": [
+          "praisonai run data-transformer ./data.csv -o ./output.json",
+          "praisonai run data-transformer ./legacy.xml -o ./modern.json --schema ./schema.json",
+          "praisonai run data-transformer ./data.csv -o ./output.json --schema \"Salesforce Contact format\""
+        ]
+      },
+      "outputs": [],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/data-transformer",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/data-transformer",
+      "updated_at": "2025-12-26T18:58:28.646Z"
+    },
+    {
+      "name": "shorts-generator",
+      "version": "1.0.0",
+      "description": "Generate short-form video clips from long videos for social media",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "video",
+        "shorts",
+        "clips",
+        "social-media",
+        "tiktok",
+        "youtube-shorts",
+        "reels"
+      ],
+      "category": "video",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "youtube_tool"
+        ],
+        "packages": [
+          "moviepy",
+          "pillow"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true,
+          "description": "Video file path or YouTube URL"
+        },
+        "duration": {
+          "type": "integer",
+          "default": 60,
+          "description": "Target clip duration in seconds (15-90)"
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "default": "9:16",
+          "enum": [
+            "9:16",
+            "1:1",
+            "16:9"
+          ]
+        },
+        "caption_style": {
+          "type": "string",
+          "default": "modern",
+          "enum": [
+            "modern",
+            "classic",
+            "minimal",
+            "bold"
+          ]
+        },
+        "num_clips": {
+          "type": "integer",
+          "default": 3,
+          "description": "Number of clips to generate"
+        }
+      },
+      "defaults": {
+        "duration": 60,
+        "aspect_ratio": "9:16",
+        "caption_style": "modern",
+        "num_clips": 3
+      },
+      "cli": {
+        "command": "shorts",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "description": "Video file path or YouTube URL"
+          },
+          {
+            "name": "--duration",
+            "default": 60,
+            "description": "Target clip duration in seconds"
+          },
+          {
+            "name": "--aspect",
+            "default": "9:16",
+            "description": "Aspect ratio (9:16, 1:1, 16:9)"
+          },
+          {
+            "name": "--style",
+            "default": "modern",
+            "description": "Caption style"
+          },
+          {
+            "name": "--clips",
+            "default": 3,
+            "description": "Number of clips to generate"
+          }
+        ],
+        "examples": [
+          "praisonai run shorts-generator ./video.mp4",
+          "praisonai run shorts-generator ./video.mp4 --duration 30 --clips 5",
+          "praisonai run shorts-generator \"https://youtube.com/watch?v=xxx\" --aspect 1:1"
+        ]
+      },
+      "outputs": [],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/shorts-generator",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/shorts-generator",
+      "updated_at": "2025-12-26T18:56:40.124Z"
+    },
+    {
+      "name": "transcript-generator",
+      "version": "1.0.0",
+      "description": "Generate transcripts from audio/video files using AI speech recognition",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "audio",
+        "video",
+        "transcript",
+        "speech-to-text",
+        "whisper"
+      ],
+      "category": "video",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "youtube_tool"
+        ],
+        "packages": [
+          "openai"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true,
+          "description": "Path to audio/video file or YouTube URL"
+        },
+        "output_format": {
+          "type": "string",
+          "default": "txt",
+          "enum": [
+            "txt",
+            "srt",
+            "vtt",
+            "json"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "default": "auto",
+          "description": "Language code (e.g., en, es, fr) or 'auto' for detection"
+        },
+        "cleanup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Apply LLM cleanup for readability"
+        }
+      },
+      "defaults": {
+        "output_format": "txt",
+        "language": "auto",
+        "cleanup": true
+      },
+      "cli": {
+        "command": "transcript",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "description": "Audio/video file path or YouTube URL"
+          },
+          {
+            "name": "--format",
+            "default": "txt",
+            "description": "Output format (txt, srt, vtt, json)"
+          },
+          {
+            "name": "--language",
+            "default": "auto",
+            "description": "Language code or 'auto'"
+          },
+          {
+            "name": "--no-cleanup",
+            "flag": true,
+            "description": "Skip LLM cleanup step"
+          }
+        ],
+        "examples": [
+          "praisonai run transcript-generator ./audio.mp3",
+          "praisonai run transcript-generator ./video.mp4 --format srt",
+          "praisonai run transcript-generator \"https://youtube.com/watch?v=xxx\" --language en"
+        ]
+      },
+      "outputs": [],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/transcript-generator",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/transcript-generator",
+      "updated_at": "2025-12-26T18:55:34.158Z"
+    },
+    {
+      "name": "video-editor",
+      "version": "1.0.0",
+      "description": "AI-powered video editing with natural language commands",
+      "author": "praisonai",
+      "license": "Apache-2.0",
+      "tags": [
+        "video",
+        "editing",
+        "effects",
+        "trim",
+        "render"
+      ],
+      "category": "video",
+      "difficulty": "intermediate",
+      "requires": {
+        "tools": [
+          "shell_tool",
+          "file_tool"
+        ],
+        "packages": [
+          "moviepy",
+          "ffmpeg-python"
+        ],
+        "env": [
+          "OPENAI_API_KEY"
+        ],
+        "external": [],
+        "tools_sources": []
+      },
+      "config": {
+        "input": {
+          "type": "string",
+          "required": true,
+          "description": "Input video file path"
+        },
+        "output": {
+          "type": "string",
+          "description": "Output video file path"
+        },
+        "instructions": {
+          "type": "string",
+          "required": true,
+          "description": "Natural language editing instructions"
+        },
+        "preview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Generate preview before final render"
+        }
+      },
+      "defaults": {
+        "preview": true
+      },
+      "cli": {
+        "command": "video-edit",
+        "args": [
+          {
+            "name": "input",
+            "positional": true,
+            "description": "Input video file"
+          },
+          {
+            "name": "--output",
+            "short": "-o",
+            "description": "Output video file"
+          },
+          {
+            "name": "--instructions",
+            "short": "-i",
+            "required": true,
+            "description": "Editing instructions in natural language"
+          },
+          {
+            "name": "--no-preview",
+            "flag": true,
+            "description": "Skip preview generation"
+          }
+        ],
+        "examples": [
+          "praisonai run video-editor ./raw.mp4 -o ./final.mp4 -i \"Trim first 10s, add fade in\"",
+          "praisonai run video-editor ./video.mp4 -i \"Speed up 1.5x, add background music\"",
+          "praisonai run video-editor ./clip.mp4 -i \"Add text overlay 'Hello World' at center\""
+        ]
+      },
+      "outputs": [],
+      "workflow": "workflow.yaml",
+      "agents": "agents.yaml",
+      "path": "templates/video-editor",
+      "source": "agent-recipes",
+      "github_url": "https://github.com/MervinPraison/Agent-Recipes/tree/main/agent_recipes/templates/video-editor",
+      "updated_at": "2025-12-26T18:57:35.026Z"
+    }
+  ]
+}

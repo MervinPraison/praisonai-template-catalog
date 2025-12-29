@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PraisonAI Template Catalog</title>
+    <link>https://mervinpraison.github.io/praisonai-template-catalog</link>
+    <description>AI agent templates for PraisonAI</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 29 Dec 2025 01:44:20 GMT</lastBuildDate>
+    <atom:link href="https://mervinpraison.github.io/praisonai-template-catalog/data/rss.xml" rel="self" type="application/rss+xml"/>
+    
+    <item>
+      <title>ai-folder-packager</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-folder-packager/</link>
+      <description>Package folder into distributable archive with manifest and checksums.</description>
+      <pubDate>Mon, 29 Dec 2025 01:39:12 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-folder-packager/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-sitemap-scraper</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-sitemap-scraper/</link>
+      <description>Scrape content from sitemap URLs and save as structured data.</description>
+      <pubDate>Mon, 29 Dec 2025 01:38:55 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-sitemap-scraper/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-url-to-markdown</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-url-to-markdown/</link>
+      <description>Extract article content from URL and convert to clean Markdown.</description>
+      <pubDate>Mon, 29 Dec 2025 01:38:34 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-url-to-markdown/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-schema-generator</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-schema-generator/</link>
+      <description>Generate JSON Schema from data files.</description>
+      <pubDate>Mon, 29 Dec 2025 01:38:17 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-schema-generator/</guid>
+      <category>data</category>
+    </item>
+    <item>
+      <title>ai-data-profiler</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-data-profiler/</link>
+      <description>Profile data files with statistics and quality metrics.</description>
+      <pubDate>Mon, 29 Dec 2025 01:38:00 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-data-profiler/</guid>
+      <category>data</category>
+    </item>
+    <item>
+      <title>ai-json-to-csv</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-json-to-csv/</link>
+      <description>Convert JSON files to CSV format with schema inference.</description>
+      <pubDate>Mon, 29 Dec 2025 01:37:43 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-json-to-csv/</guid>
+      <category>data</category>
+    </item>
+    <item>
+      <title>ai-csv-cleaner</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-csv-cleaner/</link>
+      <description>Clean CSV files by removing duplicates, fixing nulls, and standardizing formats.</description>
+      <pubDate>Mon, 29 Dec 2025 01:37:26 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-csv-cleaner/</guid>
+      <category>data</category>
+    </item>
+    <item>
+      <title>ai-dependency-auditor</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-dependency-auditor/</link>
+      <description>Audit project dependencies for updates and vulnerabilities.</description>
+      <pubDate>Mon, 29 Dec 2025 01:37:09 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-dependency-auditor/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-code-documenter</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-code-documenter/</link>
+      <description>Generate documentation from source code.</description>
+      <pubDate>Mon, 29 Dec 2025 01:36:52 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-code-documenter/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-changelog-generator</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-changelog-generator/</link>
+      <description>Generate CHANGELOG.md from git commit history.</description>
+      <pubDate>Mon, 29 Dec 2025 01:36:36 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-changelog-generator/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-repo-readme</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-repo-readme/</link>
+      <description>Generate or update README.md for a git repository.</description>
+      <pubDate>Mon, 29 Dec 2025 01:36:19 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-repo-readme/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-image-resizer</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-image-resizer/</link>
+      <description>Batch resize images to multiple sizes for web/mobile.</description>
+      <pubDate>Mon, 29 Dec 2025 01:36:02 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-image-resizer/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-screenshot-ocr</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-screenshot-ocr/</link>
+      <description>Extract text from screenshots using OCR.</description>
+      <pubDate>Mon, 29 Dec 2025 01:35:46 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-screenshot-ocr/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-image-cataloger</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-image-cataloger/</link>
+      <description>Catalog images with AI-generated captions and tags.</description>
+      <pubDate>Mon, 29 Dec 2025 01:35:28 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-image-cataloger/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-image-optimizer</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-image-optimizer/</link>
+      <description>Optimize images for web with compression and format conversion.</description>
+      <pubDate>Mon, 29 Dec 2025 01:35:06 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-image-optimizer/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-doc-translator</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-doc-translator/</link>
+      <description>Translate documents to different languages.</description>
+      <pubDate>Mon, 29 Dec 2025 01:34:50 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-doc-translator/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-slide-to-notes</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-slide-to-notes/</link>
+      <description>Convert presentation slides to structured notes.</description>
+      <pubDate>Mon, 29 Dec 2025 01:34:35 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-slide-to-notes/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-pdf-summarizer</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-pdf-summarizer/</link>
+      <description>Summarize PDF documents with key points extraction.</description>
+      <pubDate>Mon, 29 Dec 2025 01:34:19 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-pdf-summarizer/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-markdown-to-pdf</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-markdown-to-pdf/</link>
+      <description>Convert Markdown to styled PDF using pandoc.</description>
+      <pubDate>Mon, 29 Dec 2025 01:34:04 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-markdown-to-pdf/</guid>
+      <category>general</category>
+    </item>
+    <item>
+      <title>ai-audio-normalizer</title>
+      <link>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-audio-normalizer/</link>
+      <description>Normalize audio loudness using EBU R128 standard.</description>
+      <pubDate>Mon, 29 Dec 2025 01:33:47 GMT</pubDate>
+      <guid>https://mervinpraison.github.io/praisonai-template-catalog/templates/ai-audio-normalizer/</guid>
+      <category>audio</category>
+    </item>
+  </channel>
+</rss>

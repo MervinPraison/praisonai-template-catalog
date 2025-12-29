@@ -1,0 +1,44 @@
+name: Validate Templates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'catalog.config.json'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout catalog repo
+        uses: actions/checkout@v4
+
+      - name: Checkout Agent-Recipes
+        uses: actions/checkout@v4
+        with:
+          repository: MervinPraison/Agent-Recipes
+          path: Agent-Recipes
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate templates
+        run: npm run validate -- --source ./Agent-Recipes/agent_recipes/templates
+
+      - name: Build catalog
+        run: npm run generate
+
+      - name: Upload templates.json artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: templates-json
+          path: public/data/templates.json

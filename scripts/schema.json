@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://praison.ai/schemas/template.json",
+  "title": "PraisonAI Template Schema",
+  "description": "Schema for TEMPLATE.yaml files in PraisonAI Agent-Recipes",
+  "type": "object",
+  "required": ["name", "version", "description"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Template identifier (lowercase, hyphenated)",
+      "pattern": "^[a-z0-9-]+$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "description": {
+      "type": "string",
+      "description": "Template description",
+      "minLength": 10,
+      "maxLength": 2000
+    },
+    "author": {
+      "type": "string",
+      "description": "Template author"
+    },
+    "license": {
+      "type": "string",
+      "description": "License identifier (e.g., Apache-2.0, MIT)"
+    },
+    "tags": {
+      "type": "array",
+      "description": "Searchable tags",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "uniqueItems": true
+    },
+    "difficulty": {
+      "type": "string",
+      "description": "Difficulty level",
+      "enum": ["beginner", "intermediate", "advanced"]
+    },
+    "category": {
+      "type": "string",
+      "description": "Primary category",
+      "enum": ["video", "audio", "data", "automation", "ai", "general"]
+    },
+    "requires": {
+      "type": "object",
+      "description": "Template dependencies",
+      "properties": {
+        "tools": {
+          "type": "array",
+          "description": "Required tool names",
+          "items": { "type": "string" }
+        },
+        "packages": {
+          "type": "array",
+          "description": "Required Python packages",
+          "items": { "type": "string" }
+        },
+        "env": {
+          "type": "array",
+          "description": "Required environment variables",
+          "items": { "type": "string" }
+        },
+        "external": {
+          "type": "array",
+          "description": "External dependencies",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "check": { "type": "string", "description": "Command to check if installed" },
+              "install_hint": { "type": "string", "description": "Installation instructions" }
+            }
+          }
+        },
+        "tools_sources": {
+          "type": "array",
+          "description": "Python module paths for tool imports",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "workflow": {
+      "oneOf": [
+        { "type": "string", "description": "Path to workflow YAML file" },
+        { "type": "object", "description": "Inline workflow definition" }
+      ]
+    },
+    "agents": {
+      "oneOf": [
+        { "type": "string", "description": "Path to agents YAML file" },
+        { "type": "object", "description": "Inline agents definition" }
+      ]
+    },
+    "config": {
+      "type": "object",
+      "description": "Configuration schema",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "required": { "type": "boolean" },
+          "default": {},
+          "description": { "type": "string" },
+          "enum": { "type": "array" }
+        }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Default configuration values"
+    },
+    "cli": {
+      "type": "object",
+      "description": "CLI integration",
+      "properties": {
+        "command": { "type": "string" },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "short": { "type": "string" },
+              "positional": { "type": "boolean" },
+              "required": { "type": "boolean" },
+              "flag": { "type": "boolean" },
+              "default": {},
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "description": "Output file definitions",
+      "items": {
+        "type": "object",
+        "required": ["name", "type"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["file", "directory", "stream"] },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
