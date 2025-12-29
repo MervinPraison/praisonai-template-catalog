@@ -195,12 +195,24 @@ async function build(options = {}) {
       if (fs.existsSync(cacheDir)) {
         sourceDir = path.join(cacheDir, source.path || '')
       } else {
-        // Try to find local Agent-Recipes repo
-        const localAgentRecipes = path.resolve(ROOT_DIR, '..', 'Agent-Recipes', 'agent_recipes', 'templates')
-        if (fs.existsSync(localAgentRecipes)) {
-          sourceDir = localAgentRecipes
-          console.log(`Using local Agent-Recipes: ${sourceDir}`)
-        } else {
+        // Try to find local Agent-Recipes repo (multiple possible locations)
+        const possiblePaths = [
+          path.resolve(ROOT_DIR, 'Agent-Recipes', 'agent_recipes', 'templates'),  // CI checkout
+          path.resolve(ROOT_DIR, '..', 'Agent-Recipes', 'agent_recipes', 'templates'),  // Local dev
+          path.resolve(process.env.HOME || '', 'Agent-Recipes', 'agent_recipes', 'templates'),  // Home dir
+        ]
+        
+        let found = false
+        for (const tryPath of possiblePaths) {
+          if (fs.existsSync(tryPath)) {
+            sourceDir = tryPath
+            console.log(`Using local Agent-Recipes: ${sourceDir}`)
+            found = true
+            break
+          }
+        }
+        
+        if (!found) {
           console.warn(`Source ${source.name} not cached. Run 'npm run sync' first.`)
           continue
         }
@@ -217,11 +229,19 @@ async function build(options = {}) {
   
   // If no templates found from config, try local Agent-Recipes
   if (allTemplates.length === 0) {
-    const localAgentRecipes = path.resolve(ROOT_DIR, '..', 'Agent-Recipes', 'agent_recipes', 'templates')
-    if (fs.existsSync(localAgentRecipes)) {
-      console.log(`Scanning local Agent-Recipes: ${localAgentRecipes}`)
-      allTemplates = scanTemplatesDir(localAgentRecipes, 'agent-recipes')
-      console.log(`  Found ${allTemplates.length} templates`)
+    const possiblePaths = [
+      path.resolve(ROOT_DIR, 'Agent-Recipes', 'agent_recipes', 'templates'),  // CI checkout
+      path.resolve(ROOT_DIR, '..', 'Agent-Recipes', 'agent_recipes', 'templates'),  // Local dev
+      path.resolve(process.env.HOME || '', 'Agent-Recipes', 'agent_recipes', 'templates'),  // Home dir
+    ]
+    
+    for (const tryPath of possiblePaths) {
+      if (fs.existsSync(tryPath)) {
+        console.log(`Scanning local Agent-Recipes: ${tryPath}`)
+        allTemplates = scanTemplatesDir(tryPath, 'agent-recipes')
+        console.log(`  Found ${allTemplates.length} templates`)
+        break
+      }
     }
   }
   
